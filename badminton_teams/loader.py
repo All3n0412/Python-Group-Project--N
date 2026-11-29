@@ -31,14 +31,10 @@ def load_responses(path):
 
 
 def _gender(answer):
-    """'Male 男', 'female', '女'... -> M / F. Checks 'female' first ('female' contains 'male')."""
+    # Assign a standardized variable (M/F) for different answers
     text = str(answer).strip().lower()
     if text in GENDER_MAP:
         return GENDER_MAP[text]
-    if "female" in text or "女" in text:
-        return "F"
-    if "male" in text or "男" in text:
-        return "M"
     return None
 
 
